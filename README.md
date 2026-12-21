@@ -224,11 +224,13 @@ They are not orthogonal (a.k.a. independent), but not tightly-coupled either. Tw
 
 ### Can I build my own data structures?
 
-Every data structure is unique. We did not export our internal `Journal` class as it is not very useful outside of our case. We did not use our `Journal` for our `Array` because it would not fit nicely.
+Every data structure is unique.
 
-However, you can use our registered/named symbols. Our `checkpoint`/`restore`/`hasChanges`/`lock`/`unlock`/`isLocked` work over these symbols.
+We did not export our internal `Journal` class as it is not very useful outside of our case. We did not use our `Journal` class for our `Array` class because it would not fit nicely.
 
-The importance of this package is not its implementation. We spent most of our time on refining philosophy, paradigm, and usage pattern.
+However, you can use our registered/named symbols. Our `checkpoint()`/`restore()`/`hasChanges()`/`lock()`/`unlock()`/`isLocked()` work over these symbols.
+
+__The importance of this package is not its implementation. We spent most of our time on refining philosophy, paradigm, and usage pattern.__
 
 ### Why `UnorderedXXX` perform much better than `OrderedXXX` and `StrictOrderedXXX`?
 
