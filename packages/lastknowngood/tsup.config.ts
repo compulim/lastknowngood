@@ -4,7 +4,11 @@ import overrideConfig from './tsup.config.override.ts';
 const baseConfig: Options = {
   dts: true,
   entry: {
-    index: './src/index.ts'
+    array: './src/index.array.ts',
+    fn: './src/index.fn.ts',
+    index: './src/index.ts',
+    map: './src/index.map.ts',
+    set: './src/index.set.ts'
   },
   sourcemap: true
 };
