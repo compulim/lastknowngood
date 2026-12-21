@@ -136,7 +136,7 @@ assert.deepEqual(valuesFromStructuredCloneAfterIterator, [1, 2]); // The order i
 
 ## Behaviors
 
-### Why is this called "last known good"?
+### Why is this packge named "last known good"?
 
 The naming implies some impressions:
 
