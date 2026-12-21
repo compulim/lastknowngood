@@ -230,7 +230,7 @@ We did not export our internal `Journal` class as it is not very useful outside 
 
 However, you can use our registered/named symbols. Our `checkpoint()`/`restore()`/`hasChanges()`/`lock()`/`unlock()`/`isLocked()` work over these symbols.
 
-__The importance of this package is not its implementation. We spent most of our time on refining philosophy, paradigm, and usage pattern.__
+*The importance of this package is not its implementation. We spent most of our time on refining philosophy, paradigm, and usage pattern.*
 
 ### Why `UnorderedXXX` perform much better than `OrderedXXX` and `StrictOrderedXXX`?
 
