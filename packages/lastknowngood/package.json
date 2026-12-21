@@ -5,6 +5,20 @@
   "publishConfig": {
     "access": "public"
   },
+  "keywords": [
+    "atomic",
+    "checkpoint",
+    "commit",
+    "consistent",
+    "consistency",
+    "immutable",
+    "immutability",
+    "journal",
+    "restore",
+    "rollback",
+    "transaction",
+    "transactional"
+  ],
   "main": "./dist/index.js",
   "typings": "./dist/index.d.ts",
   "exports": {
