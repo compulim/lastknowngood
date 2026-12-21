@@ -1,7 +1,7 @@
 {
   "name": "lastknowngood",
   "version": "0.0.0-0",
-  "description": "Data structures with checkpoint and lock for high performance needs.",
+  "description": "Data structures with checkpoint/restore capability and designed for performance.",
   "publishConfig": {
     "access": "public"
   },
