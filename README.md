@@ -136,6 +136,15 @@ assert.deepEqual(valuesFromStructuredCloneAfterIterator, [1, 2]); // The order i
 
 ## Behaviors
 
+### Why is this called "last known good"?
+
+The naming implies some impressions:
+
+- Rollback
+- One version only
+- Journaling
+- Atomic (to some degree)
+
 ### How is this package born?
 
 Both transaction and immutability is great for defensive programming.
