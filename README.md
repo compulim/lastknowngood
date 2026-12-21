@@ -55,7 +55,7 @@ import { Array as LastKnownGoodArray } from 'lastknowngood/array.js';
 import { OrderedMap, StrictOrderedMap, UnorderedMap } from 'lastknowngood/map.js';
 import { OrderedSet, StrictOrderedSet, UnorderedSet } from 'lastknowngood/set.js';
 
-type CheckpointTarget = LastKnownGoodArray | OrderMap | StrictOrderedMap | UnorderedMap | OrderedSet | StrictOrderedSet | UnorderedSet;
+type CheckpointTarget = LastKnownGoodArray | OrderedMap | StrictOrderedMap | UnorderedMap | OrderedSet | StrictOrderedSet | UnorderedSet;
 
 checkpoint(target: CheckpointTarget): void;
 restore(target: CheckpointTarget): void;
@@ -65,7 +65,7 @@ lock(target: CheckpointTarget): void;
 unlock(target: CheckpointTarget): void;
 isLocked(target: CheckpointTarget): boolean; // true, all setting function will throw.
 
-type LastKnownGoodArray = Array; // Behaviorially very similar to Array.
+type LastKnownGoodArray = Array; // Behaviorally very similar to Array.
 
 type OrderedMap = Map;
 type StrictOrderedMap = Map;
@@ -82,7 +82,7 @@ type UnorderedSet = Set;
 
 We offer 3 variants for performance reason. The decision tree:
 
-- Do your system rely on the order of elements in `.keys()`/`.values()`/`[Symbol.iterable]` et al.?
+- Do your system rely on the order of elements in `.keys()`/`.values()`/`[Symbol.iterator]` et al.?
    - Yes, do your system use `structuredClone` or JavaScript native `Map/Set.prototype.*` on the data structure?
       - Yes, use `StrictOrderedXXX`
       - No, use `OrderedXXX`
@@ -112,7 +112,7 @@ set.remove(1);
 restore(set);
 
 // Userland would expect the iterable is [1, 2].
-// However, it was restored as [2, 1] by simplying adding 1 back.
+// However, it was restored as [2, 1] by simply adding 1 back.
 
 const valuesFromStructuredCloneBeforeIterator = Array.from(structuredClone(set)); // Notes: intentionally call before iterators.
 const values = Array.from(set); // Notes: Array.from will call our iterators `set[Symbol.iterator]`.
@@ -227,7 +227,7 @@ Let us know your story.
 They are not orthogonal (a.k.a. independent), but not tightly-coupled either. Two couplings:
 
 - `lock()` cannot be called where there are changes (`hasChanges()` return `true`)
-   - Not a commeon case to lock/unlock when there are changes pending check-in
+   - Not a common case to lock/unlock when there are changes pending check-in
 - `restore()` cannot be called when the data structure is locked (`isLocked()` return `true`)
    - Restore can potentially modify the content, which would be guarded by `lock()`
 
